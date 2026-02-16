@@ -13,6 +13,10 @@ from app.core.config import settings
 from app.core.logging_config import configure_logging
 from app.routers import dashboard, system
 
+# Punto B3: Proxy Headers for Production (HTTPS Support)
+# Trust X-Forwarded-Proto headers from Load Balancers (Coolify/Traefik)
+from uvicorn.middleware.proxy_headers import ProxyHeadersMiddleware
+
 # =============================================================================
 # RATE LIMITING - Punto A3 del Plan Consolidado
 # =============================================================================
@@ -114,6 +118,9 @@ app = FastAPI(
 # Punto B1: Add Request Tracing Middleware
 # Must be added before other middlewares/routers
 app.add_middleware(CorrelationIdMiddleware)
+
+# Trust Proxy Headers (Critical for HTTPS/CSP in Production)
+app.add_middleware(ProxyHeadersMiddleware, trusted_hosts="*")
 
 # Security: Add security headers and CSRF protection (Phase 5 - M-2, M-3, L-4)
 # Note: These are added "inner" relative to SessionMiddleware

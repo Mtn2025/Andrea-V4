@@ -46,10 +46,11 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
             "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://unpkg.com",
             "font-src 'self' https://fonts.gstatic.com",
             "img-src 'self' data:",
-            "connect-src 'self' wss: ws:",  # WebSocket connections
+            "connect-src 'self' wss: ws: https: http:",  # WebSocket & HTTP Fallback
             "frame-ancestors 'none'",  # Same as X-Frame-Options DENY
             "base-uri 'self'",
             "form-action 'self'",
+            "upgrade-insecure-requests", # Auto-upgrade HTTP to HTTPS
         ]
         response.headers["Content-Security-Policy"] = "; ".join(csp_directives)
 
