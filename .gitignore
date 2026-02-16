@@ -1,0 +1,33 @@
+# Dependencias
+node_modules/
+.pnp
+.pnp.js
+
+# Variables de entorno (MUY IMPORTANTE)
+.env
+.env.local
+.env.test
+.env.local.template
+# No ignores .env.example, ese sí sirve de guía para otros
+
+# Base de datos local
+asistente.db
+*.sqlite
+*.db
+
+# Logs y temporales
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.eslintcache
+
+# Archivos de auditoría y reportes pesados o locales
+audit-report.json
+vulnerability_scan.json
+ruff-report.json
+
+# Sistema y capturas
+dashboard_telnyx.png
+Thumbs.db
+.DS_Store
